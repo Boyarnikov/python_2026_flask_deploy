@@ -1,0 +1,20 @@
+<html>
+<head>
+    <title>Гостевая книга</title>
+</head>
+<body>
+    <h1>📖 Гостевая книга</h1>
+
+    <form action="{{ url_for('add') }}" method="post">
+        <input name="name" placeholder="Ваше имя" maxlength="50">
+        <input name="message" placeholder="Ваше сообщение" maxlength="500">
+        <button type="submit">Оставить запись</button>
+    </form>
+
+    {% for e in entries %}
+        {{ e["name"] }} ({{ e["created_at"] }})
+        <p>{{ e["message"] }}</p>
+    {% endfor %}
+
+</body>
+</html>
